@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love Letter ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --pink: #f4a7b9;
+  --rose: #e8738a;
+  --rose-gold: #c9847b;
+  --cream: #fdf6f0;
+  --lavender: #d8b4d8;
+  --gold: #e8c97a;
+  --deep-rose: #b5485d;
+  --blush: #fce4ec;
+  --white: #ffffff;
+  --glass: rgba(255,255,255,0.15);
+  --glass-border: rgba(255,255,255,0.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: #1a0a12;
+  color: #fff;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+#cursor {
+  position: fixed;
+  width: 20px; height: 20px;
+  background: radial-gradient(circle, var(--pink), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+  mix-blend-mode: screen;
+}
+#cursor-trail {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: left 0.15s ease, top 0.15s ease;
+}
+
+/* ============================================================
+   LANDING PAGE
+   ============================================================ */
+#landing {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 30% 50%, #3d0b1f 0%, #1a0a12 40%, #0d0509 100%);
+}
+
+/* Garden background layers */
+.garden-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 110%, #4a1a2a 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, #3a0f20 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, #3a0f20 0%, transparent 50%);
+}
+
+/* Glowing orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+.orb-1 { width: 400px; height: 400px; background: #8b1a4a; top: -100px; left: -100px; animation-delay: 0s; }
+.orb-2 { width: 300px; height: 300px; background: #c9847b; top: 50%; right: -80px; animation-delay: -3s; }
+.orb-3 { width: 350px; height: 350px; background: #4a1a6a; bottom: -80px; left: 30%; animation-delay: -6s; }
+.orb-4 { width: 200px; height: 200px; background: #e8c97a; top: 20%; left: 50%; animation-delay: -2s; opacity: 0.2; }
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -30px) scale(1.1); }
+}
+
+/* Flower silhouettes at the bottom */
+.flowers-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 250px;
+  background:
+    radial-gradient(ellipse 10% 20% at 5% 100%, #4a0f20 0%, transparent 100%),
+    radial-gradient(ellipse 10% 20% at 15% 95%, #3a0a18 0%, transparent 100%),
+    radial-gradient(ellipse 8% 15% at 25% 100%, #5a1030 0%, transparent 100%),
+    radial-gradient(ellipse 10% 25% at 35% 95%, #4a0f20 0%, transparent 100%),
+    radial-gradient(ellipse 10% 20% at 45% 100%, #3a0a18 0%, transparent 100%),
+    radial-gradient(ellipse 8% 18% at 55% 95%, #5a1030 0%, transparent 100%),
+    radial-gradient(ellipse 10% 22% at 65% 100%, #4a0f20 0%, transparent 100%),
+    radial-gradient(ellipse 8% 16% at 75% 95%, #3a0a18 0%, transparent 100%),
+    radial-gradient(ellipse 10% 20% at 85% 100%, #5a1030 0%, transparent 100%),
+    radial-gradient(ellipse 10% 25% at 95% 95%, #4a0f20 0%, transparent 100%);
+}
+
+/* SVG flower decorations */
+.svg-flower {
+  position: absolute;
+  opacity: 0.6;
+  animation: flowerSway 6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@keyframes flowerSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* Landing center content */
+.landing-center {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.landing-pretitle {
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  font-size: 0.85rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+  animation: fadeInDown 1.2s ease forwards;
+}
+
+.landing-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(4rem, 10vw, 7rem);
+  color: var(--cream);
+  text-shadow:
+    0 0 40px rgba(244,167,185,0.6),
+    0 0 80px rgba(244,167,185,0.3),
+    0 2px 4px rgba(0,0,0,0.5);
+  animation: fadeInDown 1.2s ease 0.2s forwards;
+  opacity: 0;
+  line-height: 1.1;
+}
+
+.landing-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--lavender);
+  letter-spacing: 2px;
+  animation: fadeInDown 1.2s ease 0.4s forwards;
+  opacity: 0;
+}
+
+.open-btn {
+  margin-top: 16px;
+  position: relative;
+  background: linear-gradient(135deg, #c9847b, #e8738a, #f4a7b9);
+  border: none;
+  border-radius: 50px;
+  padding: 18px 52px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #fff;
+  cursor: none;
+  transition: all 0.3s ease;
+  box-shadow:
+    0 8px 32px rgba(232,115,138,0.5),
+    0 0 0 1px rgba(255,255,255,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+  animation: fadeInUp 1.2s ease 0.6s forwards, btnPulse 2.5s ease-in-out 2s infinite;
+  opacity: 0;
+  overflow: hidden;
+}
+.open-btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--gold), var(--pink), var(--lavender), var(--gold));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.open-btn:hover::before { opacity: 1; }
+.open-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 48px rgba(232,115,138,0.7), 0 0 60px rgba(232,201,122,0.3);
+}
+.open-btn:active { transform: translateY(0) scale(0.98); }
+
+.open-btn-shimmer {
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer { 0% { left: -100%; } 100% { left: 200%; } }
+
+@keyframes btnPulse {
+  0%, 100% { box-shadow: 0 8px 32px rgba(232,115,138,0.5), 0 0 0 1px rgba(255,255,255,0.2); }
+  50% { box-shadow: 0 8px 48px rgba(232,115,138,0.8), 0 0 30px rgba(232,201,122,0.4), 0 0 0 1px rgba(255,255,255,0.3); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Fireflies */
+.firefly {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px var(--gold);
+  animation: fireflyMove linear infinite;
+  opacity: 0;
+}
+@keyframes fireflyMove {
+  0% { opacity: 0; transform: translate(0, 0); }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)); }
+}
+
+/* Ambient petals on landing */
+.ambient-petal {
+  position: absolute;
+  border-radius: 50% 0 50% 0;
+  opacity: 0.4;
+  animation: ambientFall linear infinite;
+}
+@keyframes ambientFall {
+  from { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.4; }
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ============================================================
+   CINEMATIC TRANSITION
+   ============================================================ */
+#transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  display: none;
+}
+
+/* Petal explosion canvas */
+#petal-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 201;
+  pointer-events: none;
+}
+
+/* Zoom tunnel */
+.zoom-tunnel {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background:
+    radial-gradient(ellipse at 50% 50%, #ff9ab5 0%, #f4a7b9 15%, #d4609a 30%, #8b1a4a 50%, #1a0a12 80%);
+  transform: scale(0);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Flash overlay */
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 202;
+  background: radial-gradient(ellipse, rgba(255,240,245,0.95) 0%, rgba(255,200,220,0.7) 40%, transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+#main {
+  display: none;
+  background: radial-gradient(ellipse at 50% 0%, #3d0b1f 0%, #1a0a12 50%, #0d0509 100%);
+  min-height: 100vh;
+}
+
+/* Continuous floating canvas */
+#float-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ============================================================
+   MUSIC PLAYER
+   ============================================================ */
+#music-player {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  width: 320px;
+  background: rgba(20, 8, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(244,167,185,0.15);
+  animation: slideInPlayer 0.8s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+  display: none;
+}
+#music-player.visible {
+  display: block;
+}
+@keyframes slideInPlayer {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.player-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.album-art {
+  width: 54px; height: 54px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #c9847b, #e8738a, #d8b4d8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  position: relative;
+  overflow: hidden;
+}
+.album-art-spin {
+  animation: albumSpin 8s linear infinite;
+}
+@keyframes albumSpin { to { transform: rotate(360deg); } }
+
+.album-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  width: 14px; height: 14px;
+  background: rgba(20,8,15,0.8);
+  margin: auto;
+}
+
+.track-info { flex: 1; min-width: 0; }
+.track-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-artist {
+  font-size: 0.75rem;
+  color: var(--lavender);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-mini-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 4px;
+  transition: color 0.2s;
+}
+.player-mini-btn:hover { color: var(--pink); }
+
+/* Progress bar */
+.progress-wrap {
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+.progress-time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 6px;
+}
+.progress-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose-gold), var(--pink));
+  border-radius: 10px;
+  width: 0%;
+  transition: width 0.5s linear;
+  position: relative;
+}
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px; height: 10px;
+  background: var(--cream);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--pink);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.progress-bar:hover .progress-fill::after { opacity: 1; }
+
+/* Controls */
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+.ctrl-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 6px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ctrl-btn:hover { color: var(--pink); transform: scale(1.1); }
+.ctrl-play {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--rose), var(--pink));
+  border-radius: 50%;
+  color: #fff !important;
+  font-size: 1rem;
+  box-shadow: 0 4px 16px rgba(232,115,138,0.5);
+}
+.ctrl-play:hover { box-shadow: 0 6px 24px rgba(232,115,138,0.7) !important; transform: scale(1.08) !important; }
+
+/* Volume */
+.volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.volume-icon { font-size: 0.85rem; color: rgba(255,255,255,0.4); }
+.volume-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 3px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+}
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px; height: 12px;
+  background: var(--pink);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(244,167,185,0.5);
+}
+
+/* Playlist */
+.playlist {
+  margin-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 10px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.playlist.open { max-height: 200px; }
+.playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+}
+.playlist-item:hover { color: var(--pink); }
+.playlist-item.active { color: var(--pink); }
+.playlist-item-num { width: 18px; text-align: center; font-size: 0.7rem; }
+.playlist-item-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.playlist-item-dur { font-size: 0.7rem; opacity: 0.6; }
+
+/* ============================================================
+   SECTION: LOVE LETTER
+   ============================================================ */
+.section { position: relative; z-index: 2; }
+
+#letter-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+}
+
+.letter-wrapper {
+  max-width: 720px;
+  width: 100%;
+  position: relative;
+}
+
+/* Decorative flowers around letter */
+.deco-flower {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: decoFloat 4s ease-in-out infinite;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.deco-flower:nth-child(1) { top: -30px; left: -20px; animation-delay: 0s; }
+.deco-flower:nth-child(2) { top: -20px; right: -20px; animation-delay: -1s; }
+.deco-flower:nth-child(3) { bottom: -20px; left: 10px; animation-delay: -2s; }
+.deco-flower:nth-child(4) { bottom: -30px; right: 10px; animation-delay: -3s; }
+.deco-flower:nth-child(5) { top: 40%; left: -40px; animation-delay: -0.5s; }
+.deco-flower:nth-child(6) { top: 40%; right: -40px; animation-delay: -1.5s; }
+@keyframes decoFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+.letter-card {
+  background: rgba(253, 246, 240, 0.06);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 24px;
+  padding: 60px 56px;
+  box-shadow:
+    0 32px 80px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(244,167,185,0.1),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Paper texture effect */
+.letter-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(244,167,185,0.04) 28px,
+      rgba(244,167,185,0.04) 29px
+    );
+  pointer-events: none;
+}
+
+/* Wax seal decoration */
+.letter-card::after {
+  content: '❤';
+  position: absolute;
+  bottom: 24px;
+  right: 32px;
+  font-size: 2rem;
+  opacity: 0.15;
+}
+
+.letter-from {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.letter-to {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  color: var(--pink);
+  text-shadow: 0 0 30px rgba(244,167,185,0.5);
+  margin-bottom: 32px;
+  display: block;
+}
+
+.letter-divider {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+  margin: 0 0 32px 0;
+}
+
+.letter-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  line-height: 2;
+  color: rgba(253, 246, 240, 0.85);
+  font-weight: 300;
+  white-space: pre-line;
+  min-height: 200px;
+}
+
+.letter-signature {
+  margin-top: 40px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  color: var(--rose-gold);
+  text-align: right;
+}
+
+/* Typing cursor */
+.typing-cursor {
+  display: inline-block;
+  width: 2px; height: 1.1em;
+  background: var(--pink);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blinkCursor 0.8s step-start infinite;
+}
+@keyframes blinkCursor { 50% { opacity: 0; } }
+
+/* ============================================================
+   SECTION: MEMORY GALLERY
+   ============================================================ */
+#gallery-section {
+  padding: 100px 24px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--cream);
+  text-shadow: 0 0 30px rgba(244,167,185,0.4);
+  margin-bottom: 12px;
+}
+.section-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.1rem;
+  color: var(--lavender);
+  letter-spacing: 2px;
+  margin-bottom: 60px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.polaroid {
+  background: rgba(253,246,240,0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  padding: 16px 16px 48px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.polaroid:nth-child(odd) { transform: rotate(-2deg); }
+.polaroid:nth-child(even) { transform: rotate(2deg); }
+.polaroid:nth-child(3n) { transform: rotate(-1.5deg); }
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-12px) scale(1.05) !important;
+  box-shadow: 0 24px 60px rgba(232,115,138,0.3);
+  z-index: 10;
+}
+
+.polaroid-img {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #3d0b1f, #5a1a3a, #8b1a4a);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  margin-bottom: 0;
+  overflow: hidden;
+  position: relative;
+}
+.polaroid-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+.polaroid-img img.loaded { display: block; }
+
+.polaroid-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.3);
+  font-size: 0.7rem;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.polaroid-placeholder .ph-icon { font-size: 2.5rem; opacity: 0.5; }
+
+.polaroid-caption {
+  position: absolute;
+  bottom: 14px; left: 16px; right: 16px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1rem;
+  color: rgba(253,246,240,0.7);
+  text-align: center;
+}
+
+/* Lightbox */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: rgba(10,3,8,0.95);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+}
+#lightbox.open { display: flex; }
+.lightbox-inner {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  animation: lightboxIn 0.3s ease;
+}
+@keyframes lightboxIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+.lightbox-img {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #3d0b1f, #5a1a3a, #8b1a4a);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  margin-bottom: 20px;
+}
+.lightbox-caption {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem;
+  color: var(--cream);
+}
+.lightbox-close {
+  position: fixed;
+  top: 20px; right: 24px;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.6);
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.lightbox-close:hover { color: var(--pink); border-color: var(--pink); }
+
+/* ============================================================
+   SECTION: LOVE COUNTER
+   ============================================================ */
+#counter-section {
+  padding: 100px 24px;
+  text-align: center;
+}
+
+.counter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.counter-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 32px 28px;
+  min-width: 140px;
+  flex: 1;
+  max-width: 180px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.counter-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(244,167,185,0.08) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.counter-card:hover::before { opacity: 1; }
+.counter-card:hover { border-color: rgba(244,167,185,0.3); transform: translateY(-4px); }
+
+.counter-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 500;
+  color: var(--pink);
+  display: block;
+  text-shadow: 0 0 20px rgba(244,167,185,0.4);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.counter-label {
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  font-weight: 300;
+}
+.counter-icon {
+  position: absolute;
+  top: 12px; right: 14px;
+  font-size: 1rem;
+  opacity: 0.2;
+}
+
+/* ============================================================
+   SECTION: FINAL
+   ============================================================ */
+#final-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 100px 24px;
+  position: relative;
+}
+
+.lanterns-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.lantern {
+  position: absolute;
+  font-size: 2rem;
+  animation: lanternFloat linear infinite;
+  opacity: 0.6;
+}
+@keyframes lanternFloat {
+  from { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  to { transform: translateY(-10vh) translateX(var(--drift)) rotate(10deg); opacity: 0; }
+}
+
+.stars-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.star-dot {
+  position: absolute;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: starTwinkle ease-in-out infinite;
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.final-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--cream);
+  max-width: 600px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+  text-shadow: 0 0 30px rgba(244,167,185,0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.final-forever {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  color: var(--pink);
+  text-shadow:
+    0 0 40px rgba(244,167,185,0.7),
+    0 0 80px rgba(244,167,185,0.3);
+  position: relative;
+  z-index: 2;
+  animation: foreverpulse 3s ease-in-out infinite;
+}
+@keyframes foreverpulse {
+  0%, 100% { text-shadow: 0 0 40px rgba(244,167,185,0.7), 0 0 80px rgba(244,167,185,0.3); }
+  50% { text-shadow: 0 0 60px rgba(244,167,185,1), 0 0 120px rgba(244,167,185,0.5); }
+}
+
+/* ============================================================
+   CLICK EFFECT
+   ============================================================ */
+.click-heart {
+  position: fixed;
+  pointer-events: none;
+  font-size: 1.2rem;
+  z-index: 9999;
+  animation: clickHeartFly 1s ease forwards;
+  line-height: 1;
+}
+@keyframes clickHeartFly {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0); }
+  30% { opacity: 1; transform: translate(-50%, -70%) scale(1.2); }
+  100% { opacity: 0; transform: translate(-50%, -150%) scale(0.8); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .letter-card { padding: 36px 28px; }
+  #music-player { width: calc(100vw - 32px); right: 16px; bottom: 16px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .counter-card { min-width: 110px; padding: 24px 16px; }
+  .counter-number { font-size: 2.2rem; }
+  .deco-flower:nth-child(5), .deco-flower:nth-child(6) { display: none; }
+}
+
+@media (max-width: 380px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- ============================================================
+     LANDING PAGE
+     ============================================================ -->
+<div id="landing">
+  <div class="garden-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="flowers-bottom"></div>
+
+  <!-- SVG Flowers -->
+  <svg class="svg-flower" style="bottom:40px;left:5%;width:80px;height:120px;animation-delay:0s" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="40" y1="120" x2="40" y2="40" stroke="#4a1a2a" stroke-width="3"/>
+    <ellipse cx="40" cy="30" rx="12" ry="18" fill="#8b1a4a" opacity="0.7"/>
+    <ellipse cx="28" cy="35" rx="10" ry="16" fill="#c9847b" opacity="0.6" transform="rotate(-30 28 35)"/>
+    <ellipse cx="52" cy="35" rx="10" ry="16" fill="#c9847b" opacity="0.6" transform="rotate(30 52 35)"/>
+    <ellipse cx="40" cy="20" rx="8" ry="14" fill="#f4a7b9" opacity="0.8"/>
+    <circle cx="40" cy="30" r="6" fill="#e8c97a" opacity="0.9"/>
+  </svg>
+  <svg class="svg-flower" style="bottom:20px;left:18%;width:60px;height:90px;animation-delay:-1s" viewBox="0 0 60 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="30" y1="90" x2="30" y2="30" stroke="#3a0f20" stroke-width="2"/>
+    <ellipse cx="30" cy="22" rx="9" ry="13" fill="#d8b4d8" opacity="0.7"/>
+    <ellipse cx="20" cy="27" rx="7" ry="11" fill="#f4a7b9" opacity="0.6" transform="rotate(-35 20 27)"/>
+    <ellipse cx="40" cy="27" rx="7" ry="11" fill="#f4a7b9" opacity="0.6" transform="rotate(35 40 27)"/>
+    <circle cx="30" cy="22" r="5" fill="#e8c97a" opacity="0.9"/>
+  </svg>
+  <svg class="svg-flower" style="bottom:60px;right:8%;width:90px;height:130px;animation-delay:-2s" viewBox="0 0 90 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="45" y1="130" x2="45" y2="45" stroke="#4a1a2a" stroke-width="3"/>
+    <ellipse cx="45" cy="35" rx="14" ry="20" fill="#b5485d" opacity="0.7"/>
+    <ellipse cx="30" cy="40" rx="12" ry="18" fill="#e8738a" opacity="0.6" transform="rotate(-25 30 40)"/>
+    <ellipse cx="60" cy="40" rx="12" ry="18" fill="#e8738a" opacity="0.6" transform="rotate(25 60 40)"/>
+    <ellipse cx="45" cy="22" rx="10" ry="16" fill="#f4a7b9" opacity="0.8"/>
+    <ellipse cx="45" cy="48" rx="10" ry="14" fill="#f4a7b9" opacity="0.7"/>
+    <circle cx="45" cy="35" r="7" fill="#e8c97a" opacity="0.9"/>
+  </svg>
+  <svg class="svg-flower" style="bottom:30px;right:20%;width:65px;height:100px;animation-delay:-3s" viewBox="0 0 65 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="32" y1="100" x2="32" y2="35" stroke="#3a0f20" stroke-width="2"/>
+    <ellipse cx="32" cy="26" rx="10" ry="15" fill="#d8b4d8" opacity="0.7"/>
+    <ellipse cx="22" cy="30" rx="8" ry="12" fill="#c9847b" opacity="0.6" transform="rotate(-30 22 30)"/>
+    <ellipse cx="42" cy="30" rx="8" ry="12" fill="#c9847b" opacity="0.6" transform="rotate(30 42 30)"/>
+    <circle cx="32" cy="26" r="6" fill="#e8c97a" opacity="0.9"/>
+  </svg>
+  <svg class="svg-flower" style="bottom:80px;left:38%;width:50px;height:80px;animation-delay:-1.5s" viewBox="0 0 50 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="25" y1="80" x2="25" y2="28" stroke="#3a0f20" stroke-width="2"/>
+    <ellipse cx="25" cy="20" rx="8" ry="12" fill="#f4a7b9" opacity="0.7"/>
+    <ellipse cx="16" cy="25" rx="7" ry="10" fill="#d8b4d8" opacity="0.6" transform="rotate(-40 16 25)"/>
+    <ellipse cx="34" cy="25" rx="7" ry="10" fill="#d8b4d8" opacity="0.6" transform="rotate(40 34 25)"/>
+    <circle cx="25" cy="20" r="4" fill="#e8c97a" opacity="0.9"/>
+  </svg>
+
+  <!-- Fireflies (created by JS) -->
+
+  <div class="landing-center">
+    <span class="landing-pretitle">A Message From The Heart</span>
+    <h1 class="landing-title">My Love Letter</h1>
+    <p class="landing-subtitle">For the one who holds my whole world</p>
+    <button class="open-btn" id="openBtn" onclick="startCinematic()">
+      Open My Letter ❤️
+      <span class="open-btn-shimmer"></span>
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     TRANSITION OVERLAY
+     ============================================================ -->
+<div id="transition-overlay">
+  <div class="zoom-tunnel" id="zoomTunnel"></div>
+  <div class="flash-overlay" id="flashOverlay"></div>
+</div>
+<canvas id="petal-canvas"></canvas>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<div id="main">
+  <canvas id="float-canvas"></canvas>
+
+  <!-- LOVE LETTER SECTION -->
+  <section class="section" id="letter-section">
+    <div class="letter-wrapper reveal" id="letterReveal">
+      <div class="deco-flower">🌸</div>
+      <div class="deco-flower">🌺</div>
+      <div class="deco-flower">🌹</div>
+      <div class="deco-flower">✿</div>
+      <div class="deco-flower">🌷</div>
+      <div class="deco-flower">🌼</div>
+      <div class="letter-card">
+        <span class="letter-from">My dearest,</span>
+        <span class="letter-to">{{PARTNER_NAME}}</span>
+        <div class="letter-divider"></div>
+        <div class="letter-body" id="letterBody"></div>
+        <div class="letter-signature">Forever Yours ❤️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORY GALLERY -->
+  <section class="section" id="gallery-section">
+    <h2 class="section-title reveal">Our Memories</h2>
+    <p class="section-subtitle reveal">Moments I hold closest to my heart</p>
+    <div class="gallery-grid reveal">
+      <div class="polaroid" onclick="openLightbox(0)">
+        <div class="polaroid-img">
+          <div class="polaroid-placeholder"><span class="ph-icon">📸</span>Photo 1</div>
+        </div>
+        <div class="polaroid-caption">The day we met</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox(1)">
+        <div class="polaroid-img">
+          <div class="polaroid-placeholder"><span class="ph-icon">🌅</span>Photo 2</div>
+        </div>
+        <div class="polaroid-caption">Our first sunset</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox(2)">
+        <div class="polaroid-img">
+          <div class="polaroid-placeholder"><span class="ph-icon">🌸</span>Photo 3</div>
+        </div>
+        <div class="polaroid-caption">Spring together</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox(3)">
+        <div class="polaroid-img">
+          <div class="polaroid-placeholder"><span class="ph-icon">✨</span>Photo 4</div>
+        </div>
+        <div class="polaroid-caption">Magic moments</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox(4)">
+        <div class="polaroid-img">
+          <div class="polaroid-placeholder"><span class="ph-icon">💕</span>Photo 5</div>
+        </div>
+        <div class="polaroid-caption">Always smiling</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox(5)">
+        <div class="polaroid-img">
+          <div class="polaroid-placeholder"><span class="ph-icon">🌙</span>Photo 6</div>
+        </div>
+        <div class="polaroid-caption">Under the stars</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOVE COUNTER -->
+  <section class="section" id="counter-section">
+    <h2 class="section-title reveal">Our Journey</h2>
+    <p class="section-subtitle reveal">Every second with you is a treasure</p>
+    <div class="counter-grid reveal">
+      <div class="counter-card">
+        <span class="counter-icon">🌹</span>
+        <span class="counter-number" id="cnt-years">0</span>
+        <span class="counter-label">Years</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-icon">🌙</span>
+        <span class="counter-number" id="cnt-months">0</span>
+        <span class="counter-label">Months</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-icon">☀️</span>
+        <span class="counter-number" id="cnt-days">0</span>
+        <span class="counter-label">Days</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-icon">⏰</span>
+        <span class="counter-number" id="cnt-hours">0</span>
+        <span class="counter-label">Hours</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-icon">💫</span>
+        <span class="counter-number" id="cnt-minutes">0</span>
+        <span class="counter-label">Minutes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL SECTION -->
+  <section class="section" id="final-section">
+    <div class="lanterns-wrap" id="lanternsWrap"></div>
+    <div class="stars-wrap" id="starsWrap"></div>
+    <p class="final-quote reveal">"Every love story is beautiful, but ours is my favorite."</p>
+    <div class="final-forever reveal">Forever and Always ❤️</div>
+  </section>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <div class="lightbox-inner">
+    <div class="lightbox-img" id="lightboxImg">📸</div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<!-- Music Player -->
+<div id="music-player">
+  <div class="player-header">
+    <div class="album-art" id="albumArt">🌸</div>
+    <div class="track-info">
+      <div class="track-title" id="trackTitle">Romantic Melody</div>
+      <div class="track-artist" id="trackArtist">Love Songs</div>
+    </div>
+    <button class="player-mini-btn" id="playlistToggle" onclick="togglePlaylist()" title="Playlist">☰</button>
+  </div>
+  <div class="progress-wrap" onclick="seekTrack(event)">
+    <div class="progress-time">
+      <span id="currentTime">0:00</span>
+      <span id="totalTime">0:00</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+  <div class="player-controls">
+    <button class="ctrl-btn" onclick="prevTrack()" title="Previous">⏮</button>
+    <button class="ctrl-btn ctrl-play" id="playBtn" onclick="togglePlay()" title="Play/Pause">▶</button>
+    <button class="ctrl-btn" onclick="nextTrack()" title="Next">⏭</button>
+  </div>
+  <div class="volume-wrap">
+    <span class="volume-icon">🔈</span>
+    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.01" value="0.7" oninput="setVolume(this.value)">
+    <span class="volume-icon">🔊</span>
+  </div>
+  <div class="playlist" id="playlist">
+    <!-- Playlist items injected by JS -->
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CUSTOMIZATION
+   ============================================================ */
+const CONFIG = {
+  partnerName: "My Love",           // ← Change this
+  anniversaryDate: new Date("2023-02-14"), // ← Change your anniversary date
+  letterText: `From the very first moment I saw you, I knew something extraordinary had entered my life. You walked in and rearranged everything — quietly, gently, and completely.
+
+You are my calm in every storm, my laughter in the quiet moments, my home wherever you are. I have never felt so seen, so understood, so cherished — until you.
+
+Every day with you feels like a love story I never thought I deserved. The way you look at me, the warmth of your hand in mine, the sound of your laugh — these are the moments I replay when the world feels heavy.
+
+I love you not just for who you are, but for who I become when I'm with you. You make me braver, softer, and more alive than I have ever been.
+
+If forever is a place, I want to spend it right beside you.
+
+With every heartbeat,`,   // ← Change the letter text
+
+  tracks: [
+    { title: "A Thousand Years", artist: "Love Piano Cover", emoji: "🌹" },
+    { title: "All of Me", artist: "Romantic Strings", emoji: "💕" },
+    { title: "Perfect", artist: "Acoustic Serenade", emoji: "✨" },
+    { title: "Can't Help Falling in Love", artist: "Soft Piano", emoji: "🌸" },
+  ]
+};
+
+/* ============================================================
+   CURSOR
+   ============================================================ */
+const cursor = document.getElementById('cursor');
+const cursorTrail = document.getElementById('cursor-trail');
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+  setTimeout(() => {
+    cursorTrail.style.left = mx + 'px';
+    cursorTrail.style.top = my + 'px';
+  }, 80);
+});
+
+/* ============================================================
+   LANDING FIREFLIES
+   ============================================================ */
+function createFireflies() {
+  const landing = document.getElementById('landing');
+  for (let i = 0; i < 30; i++) {
+    const f = document.createElement('div');
+    f.className = 'firefly';
+    const x = Math.random() * 100;
+    const y = Math.random() * 80;
+    f.style.cssText = `
+      left:${x}%; top:${y}%;
+      --tx:${(Math.random()-0.5)*200}px;
+      --ty:${(Math.random()-0.5)*200}px;
+      animation-duration:${5+Math.random()*8}s;
+      animation-delay:${-Math.random()*8}s;
+    `;
+    landing.appendChild(f);
+  }
+}
+createFireflies();
+
+/* Landing ambient petals */
+function createAmbientPetals() {
+  const landing = document.getElementById('landing');
+  const colors = ['#f4a7b9','#d8b4d8','#e8c97a','#ffffff','#e8738a'];
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'ambient-petal';
+    const c = colors[Math.floor(Math.random()*colors.length)];
+    const size = 6 + Math.random()*10;
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${size}px; height:${size}px;
+      background:${c};
+      animation-duration:${8+Math.random()*10}s;
+      animation-delay:${-Math.random()*10}s;
+    `;
+    landing.appendChild(p);
+  }
+}
+createAmbientPetals();
+
+/* ============================================================
+   PETAL EXPLOSION (Canvas)
+   ============================================================ */
+const petalCanvas = document.getElementById('petal-canvas');
+const petalCtx = petalCanvas.getContext('2d');
+let petals = [];
+let petalAnimId = null;
+
+function resizePetalCanvas() {
+  petalCanvas.width = window.innerWidth;
+  petalCanvas.height = window.innerHeight;
+}
+resizePetalCanvas();
+window.addEventListener('resize', resizePetalCanvas);
+
+class Petal {
+  constructor(cx, cy, phase) {
+    this.reset(cx, cy, phase);
+  }
+  reset(cx, cy, phase) {
+    // Spawn near center or random edges based on phase
+    if (phase === 'explosion') {
+      this.x = cx + (Math.random()-0.5)*60;
+      this.y = cy + (Math.random()-0.5)*60;
+      this.vx = (Math.random()-0.5)*28;
+      this.vy = -5 - Math.random()*20;
+    } else {
+      // Fall from top/sides
+      const side = Math.floor(Math.random()*3);
+      if (side === 0) { this.x = Math.random()*petalCanvas.width; this.y = -30; }
+      else if (side === 1) { this.x = -30; this.y = Math.random()*petalCanvas.height*0.5; }
+      else { this.x = petalCanvas.width+30; this.y = Math.random()*petalCanvas.height*0.5; }
+      this.vx = (Math.random()-0.5)*6;
+      this.vy = 2 + Math.random()*5;
+    }
+    this.ax = (Math.random()-0.5)*0.3;
+    this.ay = 0.15 + Math.random()*0.2;
+    this.rot = Math.random()*360;
+    this.rotV = (Math.random()-0.5)*5;
+    this.size = 5 + Math.random()*14;
+    this.alpha = 0;
+    this.targetAlpha = 0.6 + Math.random()*0.4;
+    const types = ['rose','sakura','petal','heart','sparkle'];
+    this.type = types[Math.floor(Math.random()*types.length)];
+    const colors = ['#f4a7b9','#ffb7c5','#fce4ec','#e8738a','#d8b4d8','#c9847b','#ffffff','#e8c97a'];
+    this.color = colors[Math.floor(Math.random()*colors.length)];
+    this.life = 0;
+    this.maxLife = 180 + Math.random()*120;
+  }
+  update() {
+    this.vx += this.ax;
+    this.vy += this.ay;
+    this.vx *= 0.99;
+    this.x += this.vx;
+    this.y += this.vy;
+    this.rot += this.rotV;
+    this.life++;
+    if (this.life < 20) this.alpha = (this.life/20)*this.targetAlpha;
+    else if (this.life > this.maxLife - 30) this.alpha = ((this.maxLife-this.life)/30)*this.targetAlpha;
+    else this.alpha = this.targetAlpha;
+  }
+  draw(ctx) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, this.alpha);
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.rot * Math.PI/180);
+    ctx.fillStyle = this.color;
+    if (this.type === 'heart') {
+      ctx.font = `${this.size*1.5}px serif`;
+      ctx.fillText('❤', -this.size*0.5, this.size*0.5);
+    } else if (this.type === 'sparkle') {
+      ctx.strokeStyle = this.color;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(0,0);
+        ctx.lineTo(Math.cos(i*Math.PI/2)*this.size, Math.sin(i*Math.PI/2)*this.size);
+        ctx.stroke();
+      }
+    } else if (this.type === 'sakura') {
+      // 5-petal flower
+      for (let i = 0; i < 5; i++) {
+        ctx.beginPath();
+        ctx.ellipse(
+          Math.cos(i*72*Math.PI/180)*this.size*0.6,
+          Math.sin(i*72*Math.PI/180)*this.size*0.6,
+          this.size*0.45, this.size*0.25,
+          i*72*Math.PI/180, 0, Math.PI*2
+        );
+        ctx.fill();
+      }
+    } else {
+      // Petal / rose shape
+      ctx.beginPath();
+      ctx.ellipse(0, 0, this.size*0.4, this.size, 0, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  isDead() { return this.life >= this.maxLife || this.y > petalCanvas.height+50 || this.x < -100 || this.x > petalCanvas.width+100; }
+}
+
+function explodePetals(cx, cy) {
+  // Create 800+ petals
+  for (let i = 0; i < 900; i++) {
+    petals.push(new Petal(cx, cy, 'explosion'));
+  }
+}
+
+function animatePetals(continuous) {
+  if (petalAnimId) cancelAnimationFrame(petalAnimId);
+  function frame() {
+    petalCtx.clearRect(0,0,petalCanvas.width,petalCanvas.height);
+    // Add new petals if continuous
+    if (continuous && petals.length < 120 && Math.random() < 0.4) {
+      petals.push(new Petal(
+        petalCanvas.width/2, petalCanvas.height/2, 'fall'
+      ));
+    }
+    petals = petals.filter(p => !p.isDead());
+    petals.forEach(p => { p.update(); p.draw(petalCtx); });
+    petalAnimId = requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+/* ============================================================
+   CINEMATIC TRANSITION
+   ============================================================ */
+function startCinematic() {
+  const btn = document.getElementById('openBtn');
+  btn.disabled = true;
+  btn.style.opacity = '0.5';
+
+  const overlay = document.getElementById('transition-overlay');
+  const tunnel = document.getElementById('zoomTunnel');
+  const flash = document.getElementById('flashOverlay');
+  overlay.style.display = 'block';
+
+  // Explode petals from button position
+  const btnRect = btn.getBoundingClientRect();
+  const cx = btnRect.left + btnRect.width/2;
+  const cy = btnRect.top + btnRect.height/2;
+
+  explodePetals(cx, cy);
+  animatePetals(false);
+
+  // Phase 1: Petal explosion (0-1s)
+  setTimeout(() => {
+    // Phase 2: Zoom tunnel (0.8-2.5s)
+    tunnel.style.transition = 'transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
+    tunnel.style.opacity = '1';
+    tunnel.style.transform = 'scale(4)';
+    tunnel.style.borderRadius = '0';
+  }, 400);
+
+  setTimeout(() => {
+    // Phase 3: Flash
+    flash.style.transition = 'opacity 0.3s ease';
+    flash.style.opacity = '1';
+  }, 1800);
+
+  setTimeout(() => {
+    // Reveal main, hide landing
+    document.getElementById('landing').style.transition = 'opacity 0.5s ease';
+    document.getElementById('landing').style.opacity = '0';
+    document.getElementById('main').style.display = 'block';
+    flash.style.opacity = '0';
+    tunnel.style.opacity = '0';
+
+    initMain();
+
+    setTimeout(() => {
+      document.getElementById('landing').style.display = 'none';
+      overlay.style.display = 'none';
+      petalCanvas.style.zIndex = '1';
+      animatePetals(true); // Switch to continuous mode
+      startScrollReveal();
+      initCounter();
+      initFinalSection();
+
+      // Show music player
+      const player = document.getElementById('music-player');
+      player.style.display = 'block';
+      setTimeout(() => player.classList.add('visible'), 100);
+
+      initPlayer();
+    }, 500);
+  }, 2200);
+}
+
+/* ============================================================
+   FLOATING PARTICLES (main page)
+   ============================================================ */
+const floatCanvas = document.getElementById('float-canvas');
+const floatCtx = floatCanvas.getContext('2d');
+let floaters = [];
+
+function resizeFloatCanvas() {
+  floatCanvas.width = window.innerWidth;
+  floatCanvas.height = document.body.scrollHeight;
+}
+
+class Floater {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random()*floatCanvas.width;
+    this.y = floatCanvas.height + 20;
+    this.size = 3 + Math.random()*8;
+    this.speed = 0.3 + Math.random()*0.7;
+    this.drift = (Math.random()-0.5)*0.5;
+    this.alpha = 0.1 + Math.random()*0.4;
+    this.rot = Math.random()*360;
+    this.rotV = (Math.random()-0.5)*1;
+    const t = ['💖','✨','🌸','⭐','💫','🌷'];
+    this.emoji = t[Math.floor(Math.random()*t.length)];
+    this.useEmoji = Math.random() < 0.3;
+    const colors = ['#f4a7b9','#d8b4d8','#e8c97a','#fce4ec'];
+    this.color = colors[Math.floor(Math.random()*colors.length)];
+  }
+  update() {
+    this.y -= this.speed;
+    this.x += this.drift;
+    this.rot += this.rotV;
+    if (this.y < -50) this.reset();
+  }
+  draw(ctx) {
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.rot*Math.PI/180);
+    if (this.useEmoji) {
+      ctx.font = `${this.size*2}px serif`;
+      ctx.fillText(this.emoji, -this.size, this.size);
+    } else {
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.ellipse(0,0,this.size*0.4,this.size,0,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+function initFloat() {
+  resizeFloatCanvas();
+  for (let i = 0; i < 60; i++) {
+    const f = new Floater();
+    f.y = Math.random()*floatCanvas.height;
+    floaters.push(f);
+  }
+  function frame() {
+    floatCtx.clearRect(0,0,floatCanvas.width,floatCanvas.height);
+    floaters.forEach(f => { f.update(); f.draw(floatCtx); });
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+function initMain() {
+  // Set partner name and letter
+  const letterBodyEl = document.getElementById('letterBody');
+  const toEl = document.querySelector('.letter-to');
+  if (toEl) toEl.textContent = CONFIG.partnerName;
+
+  // Typing animation
+  setTimeout(() => typeWriter(letterBodyEl, CONFIG.letterText, 0), 600);
+
+  initFloat();
+}
+
+function typeWriter(el, text, i) {
+  if (i === 0) {
+    el.innerHTML = '<span class="typing-cursor"></span>';
+  }
+  if (i <= text.length) {
+    const typed = text.slice(0, i);
+    el.innerHTML = typed.replace(/\n/g,'<br>') + '<span class="typing-cursor"></span>';
+    setTimeout(() => typeWriter(el, text, i+1), 22);
+  } else {
+    el.innerHTML = text.replace(/\n/g,'<br>');
+  }
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+function startScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+const lightboxCaptions = ["The day we met","Our first sunset","Spring together","Magic moments","Always smiling","Under the stars"];
+const lightboxEmojis = ["💑","🌅","🌸","✨","😊","🌙"];
+
+function openLightbox(idx) {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightboxImg').textContent = lightboxEmojis[idx];
+  document.getElementById('lightboxCaption').textContent = lightboxCaptions[idx];
+  lb.classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+});
+
+/* ============================================================
+   LOVE COUNTER
+   ============================================================ */
+function initCounter() {
+  function update() {
+    const now = new Date();
+    const diff = now - CONFIG.anniversaryDate;
+    const totalSeconds = Math.floor(diff/1000);
+    const minutes = Math.floor(totalSeconds/60) % 60;
+    const hours = Math.floor(totalSeconds/3600) % 24;
+    const totalDays = Math.floor(diff/(1000*60*60*24));
+
+    // Calculate years, months, days
+    const start = CONFIG.anniversaryDate;
+    let years = now.getFullYear() - start.getFullYear();
+    let months = now.getMonth() - start.getMonth();
+    let days = now.getDate() - start.getDate();
+    if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (months < 0) { years--; months += 12; }
+
+    document.getElementById('cnt-years').textContent = Math.max(0, years);
+    document.getElementById('cnt-months').textContent = Math.max(0, months);
+    document.getElementById('cnt-days').textContent = Math.max(0, days);
+    document.getElementById('cnt-hours').textContent = Math.max(0, hours);
+    document.getElementById('cnt-minutes').textContent = Math.max(0, minutes);
+  }
+  update();
+  setInterval(update, 30000);
+}
+
+/* ============================================================
+   FINAL SECTION (Lanterns & Stars)
+   ============================================================ */
+function initFinalSection() {
+  const wrap = document.getElementById('lanternsWrap');
+  const starsWrap = document.getElementById('starsWrap');
+
+  // Lanterns
+  const lanternEmojis = ['🏮','🕯️','✨','💫','🌟'];
+  for (let i = 0; i < 14; i++) {
+    const l = document.createElement('div');
+    l.className = 'lantern';
+    l.textContent = lanternEmojis[Math.floor(Math.random()*lanternEmojis.length)];
+    const drift = (Math.random()-0.5)*150;
+    l.style.cssText = `
+      left:${5+Math.random()*90}%;
+      --drift:${drift}px;
+      animation-duration:${12+Math.random()*10}s;
+      animation-delay:${-Math.random()*12}s;
+      font-size:${1.5+Math.random()*1.5}rem;
+    `;
+    wrap.appendChild(l);
+  }
+
+  // Stars
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star-dot';
+    const size = 1 + Math.random()*3;
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:${size}px; height:${size}px;
+      animation-duration:${2+Math.random()*4}s;
+      animation-delay:${-Math.random()*4}s;
+    `;
+    starsWrap.appendChild(s);
+  }
+}
+
+/* ============================================================
+   CLICK EFFECTS
+   ============================================================ */
+document.addEventListener('click', e => {
+  const hearts = ['❤️','💕','💖','💗','🌸','✨','💫'];
+  for (let i = 0; i < 3; i++) {
+    const h = document.createElement('div');
+    h.className = 'click-heart';
+    h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left = (e.clientX + (Math.random()-0.5)*30) + 'px';
+    h.style.top = (e.clientY + (Math.random()-0.5)*30) + 'px';
+    h.style.animationDelay = (i*0.1) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1200);
+  }
+});
+
+/* ============================================================
+   MUSIC PLAYER
+   ============================================================ */
+let audioCtx = null;
+let isPlaying = false;
+let currentTrack = 0;
+let progressInterval = null;
+let currentTime = 0;
+let duration = 180; // Simulated 3 min
+let volume = 0.7;
+let playlistOpen = false;
+
+function initPlayer() {
+  renderPlaylist();
+  updateTrackInfo();
+  document.getElementById('volumeSlider').value = volume;
+
+  // Auto play attempt (may be blocked)
+  setTimeout(() => {
+    startSimulatedAudio();
+  }, 500);
+}
+
+function renderPlaylist() {
+  const pl = document.getElementById('playlist');
+  pl.innerHTML = CONFIG.tracks.map((t, i) => `
+    <div class="playlist-item ${i===currentTrack?'active':''}" onclick="selectTrack(${i})">
+      <span class="playlist-item-num">${i===currentTrack?'▶':i+1}</span>
+      <span>${t.emoji}</span>
+      <span class="playlist-item-title">${t.title}</span>
+      <span class="playlist-item-dur">3:00</span>
+    </div>
+  `).join('');
+}
+
+function updateTrackInfo() {
+  const t = CONFIG.tracks[currentTrack];
+  document.getElementById('trackTitle').textContent = t.title;
+  document.getElementById('trackArtist').textContent = t.artist;
+  document.getElementById('albumArt').textContent = t.emoji;
+}
+
+function startSimulatedAudio() {
+  if (!audioCtx) {
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch(e) { return; }
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  isPlaying = true;
+  updatePlayBtn();
+  startProgress();
+}
+
+function togglePlay() {
+  isPlaying = !isPlaying;
+  if (isPlaying) {
+    if (!audioCtx) startSimulatedAudio();
+    else { startProgress(); }
+  } else {
+    stopProgress();
+  }
+  updatePlayBtn();
+}
+
+function updatePlayBtn() {
+  document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
+  const art = document.getElementById('albumArt');
+  if (isPlaying) art.classList.add('album-art-spin');
+  else art.classList.remove('album-art-spin');
+}
+
+function startProgress() {
+  stopProgress();
+  progressInterval = setInterval(() => {
+    if (!isPlaying) return;
+    currentTime += 1;
+    if (currentTime >= duration) {
+      currentTime = 0;
+      nextTrack();
+      return;
+    }
+    updateProgress();
+  }, 1000);
+}
+
+function stopProgress() {
+  if (progressInterval) clearInterval(progressInterval);
+}
+
+function updateProgress() {
+  const pct = (currentTime/duration)*100;
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('currentTime').textContent = formatTime(currentTime);
+  document.getElementById('totalTime').textContent = formatTime(duration);
+}
+
+function formatTime(s) {
+  const m = Math.floor(s/60);
+  return `${m}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+}
+
+function seekTrack(e) {
+  const bar = e.currentTarget.querySelector('.progress-bar');
+  const rect = bar.getBoundingClientRect();
+  const pct = Math.max(0, Math.min(1, (e.clientX - rect.left)/rect.width));
+  currentTime = Math.floor(pct * duration);
+  updateProgress();
+}
+
+function prevTrack() {
+  currentTrack = (currentTrack - 1 + CONFIG.tracks.length) % CONFIG.tracks.length;
+  currentTime = 0;
+  updateTrackInfo();
+  renderPlaylist();
+  updateProgress();
+}
+
+function nextTrack() {
+  currentTrack = (currentTrack + 1) % CONFIG.tracks.length;
+  currentTime = 0;
+  updateTrackInfo();
+  renderPlaylist();
+  updateProgress();
+}
+
+function selectTrack(i) {
+  currentTrack = i;
+  currentTime = 0;
+  isPlaying = true;
+  updateTrackInfo();
+  renderPlaylist();
+  updateProgress();
+  updatePlayBtn();
+  if (!progressInterval) startProgress();
+}
+
+function setVolume(v) {
+  volume = parseFloat(v);
+}
+
+function togglePlaylist() {
+  playlistOpen = !playlistOpen;
+  document.getElementById('playlist').classList.toggle('open', playlistOpen);
+  // Resize float canvas for new height
+  setTimeout(() => resizeFloatCanvas(), 500);
+}
+
+/* ============================================================
+   PARALLAX
+   ============================================================ */
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  if (floatCanvas) {
+    floatCanvas.style.transform = `translateY(${scrollY*0.2}px)`;
+  }
+});
+
+/* ============================================================
+   WINDOW RESIZE
+   ============================================================ */
+window.addEventListener('resize', () => {
+  resizePetalCanvas();
+  if (document.getElementById('main').style.display !== 'none') {
+    resizeFloatCanvas();
+  }
+});
+</script>
+</body>
+</html>
